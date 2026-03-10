@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
 
         // Admin kedua
         User::create([
-            'name' => 'Vilant Arhezky',
+            'name' => 'Vilant Arnhezky',
             'email' => 'arnhezky@gmail.com',
             'password' => Hash::make('vilant123'),
             'role' => 'admin',
@@ -38,4 +38,3 @@ class UserSeeder extends Seeder
         ]);
     }
 }
-?> 
