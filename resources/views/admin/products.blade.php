@@ -63,7 +63,7 @@
                             <div class="relative h-44 bg-[#EEF3FB] overflow-hidden">
                                 @if($product->image)
                                     <img src="{{ Storage::url($product->image) }}"
-                                        alt="{{ $product->name }}"
+                                         alt="{{ $product->name }}"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 @else
                                     <div class="w-full h-full flex items-center justify-center">
@@ -96,7 +96,7 @@
 
                                 {{-- Actions --}}
                                 <div class="flex gap-2">
-                                    <button onclick="openEditModal({{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->category_id }}, '{{ addslashes($product->description ?? '') }}', {{ $product->price }}, {{ $product->stock }}, {{ $product->requires_prescription ? 1 : 0 }}, '{{ $product->image ? Storage::url($product->image) : '' }}')"
+                                    <button onclick="openEditModal({{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->category_id }}, '{{ addslashes($product->description ?? '') }}', '{{ addslashes($product->storage_instruction ?? '') }}', {{ $product->price }}, {{ $product->stock }}, {{ $product->requires_prescription ? 1 : 0 }}, '{{ $product->image ? Storage::url($product->image) : '' }}')"
                                             class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border border-[#EEF1F7] text-sm font-medium text-slate-600 hover:text-[#3771C8] hover:border-[#3771C8] hover:bg-[#EEF3FB] transition-all duration-150">
                                         <i class="fa-solid fa-pen text-xs"></i>
                                         Edit
@@ -156,6 +156,12 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5">Deskripsi</label>
                 <textarea name="description" rows="3" placeholder="Deskripsi produk..."
+                          class="w-full border border-[#EEF1F7] rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3771C8]/30 focus:border-[#3771C8] transition resize-none"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cara Penyimpanan</label>
+                <textarea name="storage_instruction" rows="2" placeholder="cth. Simpan di tempat sejuk dan kering, jauhkan dari sinar matahari..."
                           class="w-full border border-[#EEF1F7] rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3771C8]/30 focus:border-[#3771C8] transition resize-none"></textarea>
             </div>
 
@@ -236,6 +242,13 @@
                           class="w-full border border-[#EEF1F7] rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3771C8]/30 focus:border-[#3771C8] transition resize-none"></textarea>
             </div>
 
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cara Penyimpanan</label>
+                <textarea id="edit_storage_instruction" name="storage_instruction" rows="2"
+                          placeholder="cth. Simpan di tempat sejuk dan kering..."
+                          class="w-full border border-[#EEF1F7] rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#3771C8]/30 focus:border-[#3771C8] transition resize-none"></textarea>
+            </div>
+
             <div class="grid grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Harga (Rp) <span class="text-red-400">*</span></label>
@@ -295,11 +308,12 @@
         el.classList.add('hidden');
     }
 
-    function openEditModal(id, name, categoryId, description, price, stock, requiresPrescription, imageUrl) {
+    function openEditModal(id, name, categoryId, description, storageInstruction, price, stock, requiresPrescription, imageUrl) {
         document.getElementById('editForm').action = `/admin/products/${id}`;
         document.getElementById('edit_name').value = name;
         document.getElementById('edit_category').value = categoryId;
         document.getElementById('edit_description').value = description;
+        document.getElementById('edit_storage_instruction').value = storageInstruction;
         document.getElementById('edit_price').value = price;
         document.getElementById('edit_stock').value = stock;
         document.getElementById('edit_resep').checked = requiresPrescription === 1;

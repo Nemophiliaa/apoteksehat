@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -242,16 +242,137 @@
 
         {{-- Artikel Section Start --}} 
         <section>
-            <div class="w-[90%] mx-auto px-5.5 py-10">
-                {{-- Headline --}} 
-                <div class="text-center">
-                    <h1 class="font-semibold text-2xl lg:text-3xl transition-all duration-200">Artikel Kesehatan</h1> 
-                    <p class="text-slate-500">Tips dan edukasi kesehatan untuk Anda dan keluarga.</p>
+            <div class="w-[90%] mx-auto px-5.5 py-12">
+                {{-- Headline --}}
+                <div class="text-center mb-10">
+                    <span class="inline-flex items-center gap-2 bg-[#EEF3FB] text-[#3771C8] text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                        <i class="fa-solid fa-newspaper text-[10px]"></i>
+                        Artikel Kesehatan
+                    </span>
+                    <h1 class="font-bold text-2xl lg:text-3xl text-slate-800">Tips &amp; Edukasi Kesehatan</h1>
+                    <p class="text-slate-500 mt-2 text-sm max-w-lg mx-auto">
+                        Informasi kesehatan terpercaya untuk Anda dan keluarga, dikurasi oleh tim apoteker kami.
+                    </p>
+                </div>
+
+                {{-- ── Grid: 1 big left + 2 stacked right ─────────── --}}
+                <div class="flex flex-col lg:flex-row gap-5">
+
+                    {{-- LEFT: Feature Card --}}
+                    <a href="{{ route('artikel.show', 'makanan-bergizi-untuk-imunitas') }}"
+                       class="article-card lg:flex-1 bg-white rounded-2xl border border-[#EEF1F7] shadow-[0_2px_20px_rgba(55,113,200,0.07)] overflow-hidden block group">
+
+                        <div class="relative h-56 lg:h-72 overflow-hidden bg-[#EEF3FB]">
+                            <img class="article-img w-full h-full object-cover"
+                                 src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80&auto=format&fit=crop"
+                                 alt="Makanan Bergizi">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center gap-1.5 bg-[#3771C8] text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">
+                                    <i class="fa-solid fa-apple-whole text-[9px]"></i>
+                                    Nutrisi
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-3 text-[11px] text-slate-400 mb-3">
+                                <span class="flex items-center gap-1">
+                                    <i class="fa-regular fa-calendar text-[10px]"></i>
+                                    10 Maret 2025
+                                </span>
+                                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                <span class="flex items-center gap-1">
+                                    <i class="fa-regular fa-clock text-[10px]"></i>
+                                    5 menit baca
+                                </span>
+                            </div>
+                            <h2 class="font-bold text-slate-800 text-lg lg:text-xl leading-snug mb-3 group-hover:text-[#3771C8] transition-colors duration-150">
+                                7 Makanan Bergizi yang Wajib Ada di Meja Makan untuk Menjaga Imunitas Keluarga
+                            </h2>
+                            <p class="text-slate-500 text-sm leading-relaxed line-clamp-3">
+                                Imunitas tubuh yang kuat dimulai dari pola makan yang tepat. Temukan 7 makanan bergizi tinggi yang mudah ditemukan di pasar Indonesia dan terbukti secara ilmiah meningkatkan daya tahan tubuh seluruh anggota keluarga.
+                            </p>
+                            <div class="flex items-center gap-2 mt-5 text-[#3771C8] text-sm font-semibold">
+                                Baca Selengkapnya
+                                <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-150"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                    {{-- RIGHT: Two stacked cards --}}
+                    <div class="lg:flex-1 flex flex-col gap-5">
+
+                        {{-- Card 2 --}}
+                        <a href="{{ route('artikel.show', 'gaya-hidup-sehat') }}"
+                           class="article-card bg-white rounded-2xl border border-[#EEF1F7] shadow-[0_2px_20px_rgba(55,113,200,0.07)] overflow-hidden flex group">
+                            <div class="relative w-36 sm:w-44 shrink-0 overflow-hidden bg-[#EEF3FB]">
+                                <img class="article-img w-full h-full object-cover"
+                                     src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80&auto=format&fit=crop"
+                                     alt="Gaya Hidup Sehat">
+                            </div>
+                            <div class="p-4 flex flex-col justify-between flex-1 min-w-0">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="inline-flex items-center gap-1 bg-green-50 text-green-700 border border-green-200 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                                            <i class="fa-solid fa-heart-pulse text-[8px]"></i>
+                                            Gaya Hidup
+                                        </span>
+                                        <span class="text-[10px] text-slate-400 flex items-center gap-1">
+                                            <i class="fa-regular fa-clock text-[9px]"></i> 4 menit
+                                        </span>
+                                    </div>
+                                    <h2 class="font-bold text-slate-800 text-sm leading-snug mb-2 group-hover:text-[#3771C8] transition-colors duration-150 line-clamp-2">
+                                        Rahasia Gaya Hidup Sehat: Kebiasaan Kecil yang Berdampak Besar pada Kesehatan Jangka Panjang
+                                    </h2>
+                                    <p class="text-slate-500 text-xs leading-relaxed line-clamp-2">
+                                        Perubahan besar dimulai dari kebiasaan kecil. Pelajari 6 kebiasaan sederhana yang bisa langsung kamu terapkan mulai hari ini.
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-1 mt-3 text-[#3771C8] text-xs font-semibold">
+                                    Baca Selengkapnya
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform duration-150"></i>
+                                </div>
+                            </div>
+                        </a>
+
+                        {{-- Card 3 --}}
+                        <a href="{{ route('artikel.show', 'tidur-cukup-untuk-kesehatan') }}"
+                           class="article-card bg-white rounded-2xl border border-[#EEF1F7] shadow-[0_2px_20px_rgba(55,113,200,0.07)] overflow-hidden flex group">
+                            <div class="relative w-36 sm:w-44 shrink-0 overflow-hidden bg-[#EEF3FB]">
+                                <img class="article-img w-full h-full object-cover"
+                                     src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=400&q=80&auto=format&fit=crop"
+                                     alt="Tidur Cukup">
+                            </div>
+                            <div class="p-4 flex flex-col justify-between flex-1 min-w-0">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="inline-flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-200 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                                            <i class="fa-solid fa-moon text-[8px]"></i>
+                                            Istirahat
+                                        </span>
+                                        <span class="text-[10px] text-slate-400 flex items-center gap-1">
+                                            <i class="fa-regular fa-clock text-[9px]"></i> 3 menit
+                                        </span>
+                                    </div>
+                                    <h2 class="font-bold text-slate-800 text-sm leading-snug mb-2 group-hover:text-[#3771C8] transition-colors duration-150 line-clamp-2">
+                                        Mengapa Tidur 7–8 Jam Sehari Adalah Investasi Terbaik untuk Kesehatan Anda
+                                    </h2>
+                                    <p class="text-slate-500 text-xs leading-relaxed line-clamp-2">
+                                        Kurang tidur bukan sekadar bikin ngantuk. Pelajari dampaknya terhadap imunitas, berat badan, dan kesehatan jantung Anda.
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-1 mt-3 text-[#3771C8] text-xs font-semibold">
+                                    Baca Selengkapnya
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform duration-150"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
         {{-- Artikel Section End --}}
-         
     </main> 
     <x-footer/>
 </body>

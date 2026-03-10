@@ -46,6 +46,7 @@ class AdminController extends Controller
             'name'                  => 'required|string|max:255',
             'category_id'           => 'required|exists:categories,id',
             'description'           => 'nullable|string',
+            'storage_instruction'   => 'nullable|string',
             'price'                 => 'required|numeric|min:0',
             'stock'                 => 'required|integer|min:0',
             'requires_prescription' => 'nullable|boolean',
@@ -61,6 +62,7 @@ class AdminController extends Controller
             'name'                  => $request->name,
             'category_id'           => $request->category_id,
             'description'           => $request->description,
+            'storage_instruction'   => $request->storage_instruction,
             'price'                 => $request->price,
             'stock'                 => $request->stock,
             'requires_prescription' => $request->boolean('requires_prescription'),
@@ -76,6 +78,7 @@ class AdminController extends Controller
             'name'                  => 'required|string|max:255',
             'category_id'           => 'required|exists:categories,id',
             'description'           => 'nullable|string',
+            'storage_instruction'   => 'nullable|string',
             'price'                 => 'required|numeric|min:0',
             'stock'                 => 'required|integer|min:0',
             'requires_prescription' => 'nullable|boolean',
@@ -92,6 +95,7 @@ class AdminController extends Controller
             'name'                  => $request->name,
             'category_id'           => $request->category_id,
             'description'           => $request->description,
+            'storage_instruction'   => $request->storage_instruction,
             'price'                 => $request->price,
             'stock'                 => $request->stock,
             'requires_prescription' => $request->boolean('requires_prescription'),
@@ -198,5 +202,4 @@ class AdminController extends Controller
         return back()->with('success', 'Status resep berhasil diperbarui.');
     }
 }
-
 ?> 

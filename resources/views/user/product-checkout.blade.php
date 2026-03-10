@@ -333,7 +333,7 @@
 
                         {{-- Submit --}}
                         @if($needsPrescription && $prescriptions->isEmpty())
-                            {{-- Can't checkout without prescription --}}
+                            {{-- Tidak bisa checkout sama sekali tanpa resep --}}
                             <button
                                 type="button"
                                 disabled
@@ -341,10 +341,22 @@
                                 <i class="fa-solid fa-file-medical text-xs"></i>
                                 Upload Resep Terlebih Dahulu
                             </button>
-                        @else
+                        @elseif($needsPrescription && $prescriptions->isNotEmpty())
+                            {{-- Ada resep, tapi wajib pilih dulu — tombol disabled sampai dipilih --}}
                             <button
+                                id="submitBtn"
                                 type="submit"
-                                class="w-full flex items-center justify-center gap-2 bg-[#3771C8] hover:bg-[#2b5fb3] text-white py-3.5 rounded-[14px] font-semibold text-sm shadow-[0_4px_18px_rgba(55,113,200,0.22)] hover:shadow-[0_6px_24px_rgba(55,113,200,0.30)] hover:-translate-y-px active:translate-y-0 transition-all duration-150">
+                                disabled
+                                class="w-full flex items-center justify-center gap-2 bg-slate-300 text-slate-500 py-3.5 rounded-[14px] font-semibold text-sm cursor-not-allowed transition-all duration-200">
+                                <i class="fa-solid fa-file-medical text-xs"></i>
+                                Pilih Resep Terlebih Dahulu
+                            </button>
+                        @else
+                            {{-- Tidak perlu resep — langsung aktif --}}
+                            <button
+                                id="submitBtn"
+                                type="submit"
+                                class="w-full flex items-center justify-center gap-2 bg-[#3771C8] hover:bg-[#2b5fb3] text-white py-3.5 rounded-[14px] font-semibold text-sm shadow-[0_4px_18px_rgba(55,113,200,0.22)] hover:shadow-[0_6px_24px_rgba(55,113,200,0.30)] hover:-translate-y-px active:translate-y-0 transition-all duration-150 cursor-pointer">
                                 <i class="fa-solid fa-lock text-xs"></i>
                                 Buat Pesanan
                             </button>
@@ -413,6 +425,18 @@
             chk.classList.add('bg-[#3771C8]', 'border-[#3771C8]');
             chk.classList.remove('border-slate-300');
             document.getElementById('prescriptionIdInput').value = id;
+
+            // Aktifkan tombol submit setelah resep dipilih
+            var btn = document.getElementById('submitBtn');
+            if (btn) {
+                btn.disabled = false;
+                btn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+                btn.classList.add('bg-[#3771C8]', 'hover:bg-[#2b5fb3]', 'text-white',
+                                  'shadow-[0_4px_18px_rgba(55,113,200,0.22)]',
+                                  'hover:shadow-[0_6px_24px_rgba(55,113,200,0.30)]',
+                                  'hover:-translate-y-px', 'active:translate-y-0', 'cursor-pointer');
+                btn.innerHTML = '<i class="fa-solid fa-lock text-xs"></i> Buat Pesanan';
+            }
         }
     </script>
 </body>
